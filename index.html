@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trabai Final</title>
+</head>
+<body>
+
+  <!-- =================================CONTAINER============================== -->
+  <div id="container">
+
+    <h1 id="topo">Minha primeira página</h1>
+    <p>Bem vindo à minha página</p>
+
+    <!-- =================================SOBRE MIM============================== -->
+    <section>
+      <h2>Sobre mim:</h2>
+      <figure>
+        <img src="https://lh3.googleusercontent.com/a/ACg8ocJQfeyKt93YF2Cis1vNy51g-dDsWI3P7B-jullqwo5MSN_AN1E=s288-c-no" alt="Foto de perfil" width="200">
+        <figcaption style="font-weight: normal;">Minha foto de perfil</figcaption>
+      </figure>
+      <p>Me chamo Rafael Alexander de Oliveira Geraldi, tenho 16 anos e sou natural de Belo Horizonte - MG.</p>
+      <p>Estudo no IFCE campus de Fortaleza, no curso integrado de informática e atualmente estou no terceiro período do curso. Meus hobbies são: ler, assistir animes/filmes/séries, tocar guitarra e escutar música.</p>
+    </section>
+
+    <hr>
+
+    <!-- =================================PROJETOS=============================== -->
+    <section>
+      <h2>Projetos:</h2>
+      <ul>
+        <li>Projeto1</li>
+        <li>Projeto2</li>
+        <li>Projeto3</li>
+      </ul>
+    </section>
+
+    <!-- ================================FORMULARIO============================== -->
+      <h2>Formulários: </h2>
+      <h3>Acesso / Login</h3>
+      <form onsubmit="validarLogin(event)">
+        <div>
+          <label for="user">Usuário:</label>
+          <input type="text" id="user" name="user" placeholder="Digite seu usuário">
+        </div>
+        <div>
+          <label for="pass">Senha:</label>
+          <input type="password" id="pass" name="pass" placeholder="Digite sua senha">
+        </div>
+        <br>
+        <div>
+          <button type="submit">Entrar</button>
+        </div>
+        <div>
+          <script>
+            function validarLogin(event) {
+              event.preventDefault();
+              const user = document.getElementById("user").value;
+              const pass = document.getElementById("pass").value;
+              if (user === "admin" && pass === "1234") {
+                window.location.href = "sucesso.html";} 
+              else {
+              window.location.href = "erro.html";}}
+          </script>
+        </div>
+      </form>
+      <h3>Envio ao servidor</h3>
+      <form action="https://httpbin.org/post" method="POST">
+        <div>
+          <label for="usuario">Usuário:</label>
+          <input type="text" id="usuario" name="usuario" placeholder="Digite seu usuário">
+        </div>
+        <div>
+          <label for="senha">Senha:</label>
+          <input type="password" id="senha" name="senha" placeholder="Digite sua senha">
+        </div>
+        <br>
+        <div>
+          <button type="submit">Enviar ao servidor</button>
+          <br>
+          <label for="campoTxt">Mensagem do usuário:</label>
+          <input type="text" id="campoTxt" name="campoTxt" placeholder="Digite sua mensagem">
+          <div>
+            <label id="caracteres">Quantidade de Caracteres: 0</label>
+          </div>
+        </div>
+        <div>
+          <script>
+            const mensagem = document.getElementById("campoTxt");
+            const contador = document.getElementById("caracteres");
+
+            mensagem.addEventListener("keyup", function () {
+              const totalCaracteres = mensagem.value.length; 
+              contador.textContent = "Quantidade de caracteres: " + totalCaracteres;
+              });
+        </script>
+      </div>
+    </form>
+
+    <!-- ==================================BOTAO================================= -->
+      <br>
+      <button id="bt" onclick="altTxt()">Clique aqui</button>
+      <p id="msg"></p>
+      <script>
+        function altTxt() {
+          const paragrafo = document.getElementById("msg");
+          paragrafo.textContent = "Você clicou no botão com sucesso!";
+        }
+      </script>
+
+    <!-- =================================TABELA================================= -->
+      <h2>Tabela de Contatos:</h2>
+      <table border="1">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Telefone</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Rafael Alexander de Oliveira Geraldi</td>
+            <td>rafael.geraldi14@aluno.ifce.edu.br</td>
+            <td>(85) 99266-1942</td>
+          </tr>
+        </tbody>
+      </table>
+
+    <!-- ===============================LINKS ETC================================ -->
+    <footer>
+      <p>Desenvolvido por Rafael Alexander — 2026</p>
+      <p><a href="https://www.pudim.com.br/" target="_blank">Acessar site externo</a></p>
+      <p><a href="https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf" download target="_blank">Baixar documento em PDF</a></p>
+      <p><a href="#topo">Voltar ao topo</a></p>
+    </footer>
+
+  </div>
+</body>
+</html>
